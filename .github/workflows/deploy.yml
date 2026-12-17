@@ -20,11 +20,15 @@ jobs:
       - run: npm run build
 
       - name: Deploy over SSH (rsync)
-        uses: burnett01/rsync-deployments@7.0.1
-        with:
-          switches: -avz --delete
-          path: dist/
-          remote_path: /var/www/nerdstuckathome/
-          remote_host: ${{ secrets.VPS_HOST }}
-          remote_user: ${{ secrets.VPS_USER }}
-          remote_key: ${{ secrets.VPS_SSH_KEY }}
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          # The server's public host key: ssh refuses any other machine.
+          HOST_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGqbpnfFaww1UkCZw/X43uzbH9OpAPiivZqIc4zs31Qy
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s %s\n' "$VPS_HOST" "$HOST_KEY" > ~/.ssh/known_hosts
+          rsync -avz --delete -e "ssh -i $HOME/.ssh/deploy_key -o StrictHostKeyChecking=yes" dist/ "$VPS_USER@$VPS_HOST:/var/www/nerdstuckathome/"
