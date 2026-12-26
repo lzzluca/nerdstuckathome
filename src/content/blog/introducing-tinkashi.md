@@ -3,7 +3,7 @@ title: "Introducing Tinkashi: a cosy place to write a novel"
 date: 2026-12-25
 excerpt: "The writing app I have been building for months has a name, a site and its first testers. A tour of what it is today: the three pillars it stands on, a few features, the site, and how to host it yourself."
 tags: ["ai"]
-draft: true
+draft: false
 ---
 
 The writing app I have been writing about here since [A day with Ink](/posts/a-day-with-ink) has a name now: Tinkashi. It opened to its first testers on 24 December, so I would like to spend a few lines on what it is today.
